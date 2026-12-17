@@ -1,0 +1,18 @@
+{
+  "name": "specdiff",
+  "version": "1.0.0",
+  "description": "Diff OpenAPI 3.0 & 3.1 contracts in CI to block breaking API changes and emit changelogs and SARIF.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://specdiff.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/specdiff.git"
+  },
+  "bin": {
+    "specdiff": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  }
+}

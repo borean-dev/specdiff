@@ -1,0 +1,33 @@
+name: SpecDiff OpenAPI Breaking Change Gate
+author: Borea
+description: Compare OpenAPI 3.0 and 3.1 contracts and fail CI on breaking or risky changes.
+branding: { icon: git-pull-request, color: purple }
+inputs:
+  old:
+    description: Baseline OpenAPI path
+    required: true
+  new:
+    description: Proposed OpenAPI path
+    required: true
+  fail-on:
+    description: breaking or risky
+    default: breaking
+  policy:
+    description: Optional JSON rule policy path
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: '1.3.13'
+    - shell: bash
+      env:
+        OLD_SPEC: ${{ inputs.old }}
+        NEW_SPEC: ${{ inputs.new }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        POLICY: ${{ inputs.policy }}
+      run: |
+        args=(diff "$OLD_SPEC" "$NEW_SPEC" --format github --fail-on "$FAIL_ON")
+        if [[ -n "$POLICY" ]]; then args+=(--policy "$POLICY"); fi
+        bun "$GITHUB_ACTION_PATH/src/cli.ts" "${args[@]}"
